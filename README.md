@@ -1,6 +1,7 @@
 # Galatico Studios Website
 
-The marketing website for Galatico Studios, an independent UK games studio. This is a
+The marketing website for Galatico Studios, a UK studio building interactive experiences,
+AI tools and apps for clients (with our own games shown as proof of craft). This is a
 plain static HTML/CSS/JS site - no frameworks, no build tools, no npm dependencies -
 built so it can be hosted directly on GitHub Pages.
 
@@ -15,30 +16,30 @@ robots.txt                    Search engine crawl rules
 sitemap.xml                   Search engine sitemap
 
 Pages/
-  our-games.html               Full games grid
-  services.html                Services explorer (edit each service's tab + panel in the HTML)
+  services.html                Services, grouped by client outcome (each block has an #anchor)
+  work.html                    Client case studies (expandable Challenge / Built / Tech / Outcome)
+  our-games.html               Our own games (currently Galatico): trailer, Steam, press kit
+  about.html                   Short studio page
+  contact.html                 Booking embed + email / enquiry links
   legal-notice.html            Placeholder legal page
   privacy-policy.html          Privacy policy
   terms-and-conditions.html    Placeholder terms page
 
 assets/
   css/
-    base.css                  Reset, CSS variables (colors/spacing/type), base typography
-    layout.css                Header/nav, footer, containers, section spacing
-    components.css            Buttons, cards, testimonials, cookie banner
-    pages/
-      home.css                Styles specific to index.html (hero, featured games)
-      our-games.css           Styles specific to Pages/our-games.html (full grid)
-      services.css            Styles specific to Pages/services.html
+    base.css                  Reset, CSS variables (navy/white colours, spacing, type), base typography
+    layout.css                Navy header/nav, page hero, sections, navy footer
+    components.css            Buttons, cards, tags, testimonials, steps, CTA band, video embed, cookie banner
+    pages/                    One stylesheet per page (home, services, work, our-games, about, contact)
   js/
-    main.js                   Mobile nav toggle + footer copyright year
+    main.js                   BOOKING_URL (Book a call), mobile nav, footer year, reveal-on-scroll
     cookie-consent.js         Cookie/privacy notice banner (localStorage-backed)
-    games-data.js             Game data array + card-rendering function
-    services.js               Services page: tabs, scroll reveals, animated visuals
+    logos-data.js             Client/partner logos for the home page strip
+    services.js               Services page: typing terminal + consultancy chat animations
   media/
     logo/                     Studio logo
-    games/                    Per-game images/gifs/video (currently placeholder SVGs -
-                              swap these for real artwork/screenshots/clips)
+    games/                    Per-project images
+    logos/                    Client/partner logos
     icons/                    Manifest icon(s)
 ```
 
@@ -47,49 +48,36 @@ assets/
 > sit at the actual published root - it won't serve a subfolder as `/`, and it won't
 > use a custom 404 page that isn't at the root. Every other page lives in `Pages/`.
 
+## Editing content
+
+- **Book a call / Google Calendar**: set `BOOKING_URL` once at the top of
+  `assets/js/main.js`. Until it's changed from the `REPLACE_ME` placeholder, every
+  Book a call button stays a `mailto:` link and the booking embed on the Contact page
+  stays hidden. If the short link won't display inline, paste Google's embed URL into
+  `BOOKING_EMBED_URL` in the same file.
+- **Colours**: the CSS custom properties at the top of `assets/css/base.css` control
+  the whole palette (navy header/hero/footer, white body). Use the variables rather
+  than hex values in components.
+- **Services**: each service is a `<section class="svc-block" id="...">` in
+  `Pages/services.html`. The home page "What we do" cards link to those ids.
+- **Case studies**: each project is an `<article class="card case" id="...">` in
+  `Pages/work.html`. Unconfirmed details use `<span class="placeholder">` plus a
+  `TODO` comment - search for `TODO` to find them all.
+- **Our games**: one `<section class="game">` per game in `Pages/our-games.html`.
+- **Company logos**: edit the `logos` array in `assets/js/logos-data.js`.
+- **Legal pages**: `Pages/legal-notice.html` and `Pages/terms-and-conditions.html`
+  still need real content before launch.
+
 ## Running locally
 
-Because there's no build step, you can just double-click `index.html` to open it in
-your browser. Everything - fonts, styles, scripts, images - is either loaded from a
-relative path in this folder or comes with the browser, so nothing else needs to be
-installed.
-
-If you'd rather view it through a local server (closer to how it'll behave once
-deployed, and needed if you ever add anything that requires `fetch()` from `file://`),
-run this from the project folder:
+Use a local server rather than opening the files directly - the YouTube trailer on the
+Our Games page won't play from `file://`:
 
 ```
 python -m http.server
 ```
 
-Then open `http://localhost:8000` in your browser.
-
-## Editing content
-
-- **Game descriptions/data**: edit the `games` array at the top of
-  `assets/js/games-data.js`. Both the homepage's "Featured Games" section and the
-  full `Pages/our-games.html` grid are generated from this one array, so you only
-  need to update a game's details in one place. Each game's `image` path is stored
-  relative to the repo root (e.g. `assets/media/games/neolithic-trails/cover.svg`) -
-  the renderer prefixes it with `../` automatically when rendering on a page inside
-  `Pages/`, so you shouldn't need to touch that logic.
-- **Game images/gifs/video**: drop files into `assets/media/games/<slug>/`, then
-  update the `image` path for that game in `games-data.js` (currently placeholder
-  SVGs - swap these for real artwork/screenshots/clips).
-- **Showreel video**: `index.html` has a `<video class="showreel-video">` banner
-  above the main content, currently just showing a placeholder `poster` image. Add
-  the real file to `assets/media/` and uncomment/add a `<source>` tag inside that
-  `<video>` element pointing to it.
-- **Company logos**: edit the `logos` array at the top of `assets/js/logos-data.js`
-  to add/remove/replace the companies shown in the auto-scrolling strip between
-  "Our Approach" and "Testimonials" on the homepage. Drop real logo files into
-  `assets/media/logos/` (currently placeholder SVGs) and point each entry's `image`
-  at the new file - the scroll/loop animation is generated automatically, so you
-  don't need to duplicate anything by hand.
-- **Colors/spacing**: the CSS custom properties at the top of `assets/css/base.css`
-  control the whole site's color palette, spacing scale, and type scale.
-- **Legal pages**: `Pages/legal-notice.html` and `Pages/terms-and-conditions.html`
-  currently contain placeholder text and need real content before launch.
+Then open `http://localhost:8000`.
 
 ## Deploying to GitHub Pages
 

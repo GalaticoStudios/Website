@@ -1,11 +1,11 @@
 {
   "name": "Galatico Studios",
   "short_name": "Galatico",
-  "description": "Galatico Studios is an independent UK games studio delivering gameplay-first, systems-driven experiences across PC, mobile and augmented reality (AR).",
+  "description": "Galatico Studios is a UK studio building interactive experiences, AI tools and apps for brands, agencies and attractions.",
   "start_url": "/index.html",
   "display": "standalone",
-  "background_color": "#0b0d10",
-  "theme_color": "#0b0d10",
+  "background_color": "#ffffff",
+  "theme_color": "#0A2540",
   "icons": [
     {
       "src": "assets/media/icons/icon-192.png",
