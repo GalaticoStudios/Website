@@ -1,141 +1,65 @@
 /*
   home.css
   --------
-  Styling specific to index.html: the showreel banner, the hero, and the
-  featured-games section layout. Shared pieces (cards, buttons, testimonials)
-  live in components.css.
+  Styling specific to index.html: the navy hero, the selected-work cards'
+  text panel, the client logo strip and the small "Our Games" band. Shared
+  pieces (cards, buttons, steps, testimonials, CTA band) live in
+  components.css.
 */
 
-/* --- Showreel banner ------------------------------------------------------
-   Sits between the header and <main>, full-bleed and sized close to a full
-   1920x1080 (16:9) screen. */
-.showreel-banner {
-  width: 100%;
-  background-color: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.showreel-video-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  /* Almost full screen height, but capped so it never taller than the
-     viewport (e.g. on narrow/tall phone screens where 100%-width * 16:9
-     would otherwise overshoot). */
-  max-height: 92vh;
-  overflow: hidden;
-  background-color: var(--color-surface);
-  /* No pointer events reach the embed at all - visitor can't click to pause
-     it or click through to YouTube, matching the old <video>'s behaviour. */
-  pointer-events: none;
-}
-
-.showreel-video {
-  display: block;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border: 0;
-  /* object-fit isn't reliably supported on <iframe> across browsers, so crop
-     the same way object-fit: cover would by oversizing the iframe to always
-     cover its 16:9 box and re-centering it. */
-  width: 100%;
-  height: 100%;
-  min-width: 177.78vh;
-  min-height: 56.25vw;
-  transform: translate(-50%, -50%);
-}
-
-/* Sits above the iframe and hides its buffering/quality-ramp-up state.
-   showreel.js removes .is-hidden once the stream has had time to reach full
-   quality; the fade covers the handoff so it isn't a jarring cut. */
-.showreel-poster {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.6s ease;
-}
-
-.showreel-poster.is-hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* The hero uses two layered pseudo-elements for its background texture
-   instead of extra empty <div>s in the HTML:
-     ::before - a slowly-hue-shifting radial gradient (the moody backdrop)
-     ::after  - a faint grid-line pattern on top of it
-   .hero-inner sits at a higher z-index so the text stays readable above
-   both layers. */
+/* --- Hero -------------------------------------------------------------------
+   Solid navy, no video or overlay. Together with the header this is the
+   only dark band on the page. */
 .hero {
-  position: relative;
-  overflow: hidden;
-  padding-block: var(--space-2xl) var(--space-xl);
-  text-align: left;
-}
-
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.hero::before {
-  background:
-    linear-gradient(180deg, rgba(10, 11, 13, 0.2) 0%, rgba(10, 11, 13, 0.95) 92%),
-    conic-gradient(from 180deg at 70% 40%, #10161c, #0d2630, #10161c, #0a1218);
-  animation: hero-hue-shift 30s linear infinite;
-}
-
-.hero::after {
-  background-image:
-    linear-gradient(rgba(244, 245, 247, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 245, 247, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
-}
-
-@keyframes hero-hue-shift {
-  0% {
-    filter: hue-rotate(0deg);
-  }
-  100% {
-    filter: hue-rotate(-15deg);
-  }
+  background-color: var(--navy);
+  color: var(--white);
+  padding-block: var(--space-xl) var(--space-2xl);
 }
 
 .hero-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 70ch;
-  margin-inline: auto;
+  max-width: var(--max-width);
 }
 
 .hero h1 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--white);
+  font-size: clamp(1.9rem, 4.6vw, 3.25rem);
+  line-height: 1.1;
+  max-width: 24ch;
   margin-bottom: var(--space-md);
 }
 
-.hero p {
-  font-size: var(--fs-base);
+.hero .kicker {
+  color: var(--navy-text-muted);
+  justify-content: flex-start;
+}
+
+.hero-lead {
+  color: var(--navy-text-muted);
+  font-size: var(--fs-md);
+  max-width: 60ch;
   margin-bottom: var(--space-lg);
 }
 
 .hero-actions {
   display: flex;
-  justify-content: center;
-  gap: var(--space-sm);
   flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
 }
 
-/* .section-heading (Our Approach / Testimonials / Featured Games / Companies
-   We've Worked With) defaults to centered, larger text in layout.css - that
-   rule is shared across pages, so override it here rather than in
-   layout.css to keep the change scoped to index.html only. */
+@media (max-width: 480px) {
+  .hero {
+    padding-block: var(--space-lg) var(--space-xl);
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* --- Section headings ------------------------------------------------------
+   Left-aligned on the home page (the shared rule in layout.css centres them,
+   so this override is scoped to index.html). */
 .section-heading {
   text-align: left;
 }
@@ -148,34 +72,61 @@
   font-size: var(--fs-xl);
 }
 
-/* .kicker centers itself via flexbox (justify-content), independent of the
-   surrounding text-align, so it needs its own override too. */
-.section-heading .kicker,
-.hero .kicker {
+.section-heading .kicker {
   justify-content: flex-start;
 }
 
-.featured-games-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: var(--space-md);
+/* Heading with a link on the right, e.g. "Selected work ... All work ->" */
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-sm);
 }
 
-/* --- Logo scroll (companies worked with) -----------------------------------
+/* --- Text-only "image" for MythMaker's card (no screenshot yet) ----------- */
+.card-media-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background-color: var(--navy);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.card-media-text .t-in {
+  color: var(--code-function);
+}
+
+.card-media-text .t-out {
+  color: var(--white);
+}
+
+/* --- Logo scroll (People We've Worked With) ---------------------------------
    Markup is generated by assets/js/logos-data.js: the track contains the
    logo list twice in a row, and the animation scrolls left by exactly 50%
    of the track's width before snapping back to 0% - since the second half
    is identical to the first, that snap is invisible and the strip appears
-   to scroll forever. */
+   to scroll forever. The logo files are dark/coloured on transparent
+   backgrounds, so they sit on white tiles over the light section. */
 .logo-scroll-section {
   padding-block: var(--space-lg);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  background-color: var(--color-surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .logo-scroll-section .section-heading {
   margin-bottom: var(--space-md);
+}
+
+/* The label is an <h2> for document structure but styled as a kicker. */
+.logo-scroll-section h2.kicker {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
 }
 
 .logo-scroll {
@@ -206,9 +157,17 @@
   max-width: 420px;
   flex-shrink: 0;
   object-fit: contain;
-  padding: var(--space-sm) var(--space-md);                                                                                                                                                              
-  background-color: var(--color-text);                                                                                                                                                                   
-  border-radius: var(--radius-sm);  
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 640px) {
+  .logo-scroll-track img {
+    height: 96px;
+    max-width: 280px;
+  }
 }
 
 @keyframes logo-scroll {
@@ -217,5 +176,45 @@
   }
   to {
     transform: translateX(-50%);
+  }
+}
+
+/* --- Our Games band ---------------------------------------------------------
+   Intentionally smaller than the services content above it. */
+.games-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--space-lg);
+  align-items: center;
+  max-width: 960px;
+}
+
+.games-band-art {
+  width: 100%;
+  aspect-ratio: 1232 / 706;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.games-band-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.games-band-copy .kicker {
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+.games-band-copy h2 {
+  font-size: var(--fs-xl);
+}
+
+@media (max-width: 720px) {
+  .games-band {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
   }
 }
