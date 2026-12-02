@@ -6,6 +6,7 @@
   <title>Services | Galatico Studios</title>
   <meta name="description" content="Galatico Studios offers game development and co-development, AR apps, location-based experiences, on-device AI integration, ASP.NET Core backends and consultancy for studios, heritage organisations and businesses.">
   <link rel="icon" href="../assets/media/logo/Galatico_Studios_B2B_Logo_Black.ico" sizes="any">
+  <meta name="theme-color" content="#0A2540">
   <link rel="manifest" href="../site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +28,7 @@
     <div class="container">
       <a href="../index.html" class="site-logo">
         <img src="../assets/media/logo/Galatico_Studios_B2B_Logo_White.png" alt="Galatico Studios logo">
-        Galatico Studios
+        <span class="site-logo-text">Galatico Studios</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
@@ -38,12 +39,18 @@
 
       <nav class="main-nav" id="main-nav" aria-label="Primary">
         <ul>
-          <li><a href="../index.html">Home</a></li>
           <li><a href="services.html" aria-current="page">Services</a></li>
+          <li><a href="work.html">Work</a></li>
           <li><a href="our-games.html">Our Games</a></li>
-          <li><a href="mailto:msmith@galaticostudios.co.uk">Contact</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
+
+      <!-- Book a call: the href below is the mailto fallback. Set the real
+           Google Calendar booking URL once, in BOOKING_URL at the top of
+           assets/js/main.js, and every data-book-call button picks it up. -->
+      <a class="btn btn-primary header-cta" href="mailto:msmith@galaticostudios.co.uk?subject=Book%20a%20call" data-book-call>Book a call</a>
     </div>
   </header>
 

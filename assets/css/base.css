@@ -73,23 +73,32 @@ button {
    whole site, instead of hunting through every file.
 ------------------------------------------------------------------------ */
 :root {
-  /* Colors: near-black theme with a single bright teal accent used
-     consistently for links, tags, and highlights. */
-  --color-bg: #0a0b0d;
-  --color-bg-alt: #121317;
-  --color-surface: #121317;
-  --color-surface-raised: #17181d;
-  --color-border: #232529;
+  /* Colours: navy header/hero/footer, white body. Use these variables
+     everywhere - don't hardcode hex values in components.
+     Contrast notes (WCAG AA, 4.5:1 for body text):
+       - white on --blue is only 3.7:1, so primary buttons use
+         --blue-hover at rest (5.2:1) and --blue-text on hover (6.7:1).
+       - --blue on --navy is 4.2:1, so links on navy use white or
+         --navy-text-muted instead; --blue is kept for non-text accents. */
+  --navy: #0a2540; /* header + hero background, headings on white, footer */
+  --navy-text-muted: #b8c7dc; /* supporting text on navy */
+  --navy-border: #6b8ab3; /* outline buttons / dividers on navy */
+  --blue: #3b82f6; /* accents (bars, dots, focus) */
+  --blue-hover: #2563eb; /* primary CTA background */
+  --blue-text: #1d4ed8; /* links and accents on white (AA contrast), CTA hover */
+  --white: #ffffff; /* main page background, cards */
+  --surface-alt: #f5f8fc; /* alternating section background */
+  --border: #e3e8f0; /* card borders, dividers on white */
+  --text: #0a2540; /* body headings on white */
+  --text-body: #334155; /* body copy on white */
+  --text-muted: #64748b; /* captions, meta */
 
-  --color-text: #f4f5f7;
-  --color-text-muted: #9a9ea6;
-
-  --color-accent: #2fe3ff;
-  --color-accent-hover: #6aecff;
-  --color-accent-2: #2fe3ff;
-  --color-accent-soft: rgba(47, 227, 255, 0.14);
-
-  --color-focus: #6fc6ff;
+  /* Syntax colours for the code samples on the Services page (shown on a
+     --navy panel). */
+  --code-keyword: #c4b5fd;
+  --code-function: #93c5fd;
+  --code-string: #bbf7d0;
+  --code-type: #fde68a;
 
   /* Type scale. Space Grotesk/Inter are loaded via Google Fonts <link> tags
      in each page's <head> - the system-font fallbacks keep the page usable
@@ -125,8 +134,8 @@ html {
 }
 
 body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background-color: var(--white);
+  color: var(--text-body);
   font-family: var(--font-body);
   font-size: var(--fs-base);
   line-height: 1.6;
@@ -140,6 +149,7 @@ h4 {
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.01em;
+  color: var(--text);
 }
 
 h1 {
@@ -155,7 +165,18 @@ h3 {
 }
 
 p {
-  color: var(--color-text-muted);
+  color: var(--text-body);
+}
+
+/* Inline links inside body copy on white */
+p a,
+li a {
+  color: var(--blue-text);
+}
+
+p a:hover,
+li a:hover {
+  text-decoration: underline;
 }
 
 /* Visible focus states for keyboard users - required for accessibility.
@@ -164,7 +185,7 @@ p {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid var(--color-focus);
+  outline: 3px solid var(--blue);
   outline-offset: 2px;
 }
 
