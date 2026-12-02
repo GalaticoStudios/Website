@@ -160,6 +160,27 @@
   gap: var(--space-md);
 }
 
+/* --- Text-only card "image" (e.g. MythMaker, which has no screenshot yet) */
+.card-media-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-md);
+  background-color: var(--navy);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.card-media-text .t-in {
+  color: var(--code-function);
+}
+
+.card-media-text .t-out {
+  color: var(--white);
+}
+
 /* --- Tags (technologies / platforms) -------------------------------------- */
 .platform-tags {
   display: flex;
