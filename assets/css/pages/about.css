@@ -49,10 +49,6 @@
   color: var(--text-body);
 }
 
-.about-team-placeholder {
-  text-align: center;
-}
-
 @media (max-width: 860px) {
   .about-grid {
     grid-template-columns: 1fr;
