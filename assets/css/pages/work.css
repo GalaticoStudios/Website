@@ -137,3 +137,35 @@
   object-fit: contain;
   padding: var(--space-sm);
 }
+
+/* Credit line under a gallery, e.g. when the artwork isn't ours. */
+.case-credit {
+  margin-top: var(--space-sm);
+}
+
+/* Two (or more) logos side by side in place of a card image, e.g. the
+   university research projects card. Stacks vertically when the card is
+   open and the media becomes a narrow side column. */
+.card-media-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.card-media-logos img {
+  max-width: 42%;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+@media (min-width: 720px) {
+  .case:has(details[open]) .card-media-logos {
+    flex-direction: column;
+  }
+
+  .case:has(details[open]) .card-media-logos img {
+    max-width: 80%;
+  }
+}
