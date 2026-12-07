@@ -20,7 +20,7 @@ Pages/
   work.html                    Client case studies (expandable Challenge / Built / Tech / Outcome)
   our-games.html               Our own games (currently Galatico): trailer, Steam, press kit
   about.html                   Short studio page
-  contact.html                 Booking embed + email / enquiry links
+  contact.html                 Hidden: redirects to the home page
   legal-notice.html            Placeholder legal page
   privacy-policy.html          Privacy policy
   terms-and-conditions.html    Placeholder terms page
