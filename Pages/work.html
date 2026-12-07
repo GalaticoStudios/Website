@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work | Galatico Studios</title>
+  <meta name="description" content="Case studies from Galatico Studios: heritage AR, location-based games and audio tours at Avebury, on-device AI narrative, and research projects with universities.">
+  <link rel="canonical" href="https://www.galaticostudios.co.uk/Pages/work.html">
+  <link rel="icon" href="../assets/media/logo/Galatico_Studios_B2B_Logo_Black.ico" sizes="any">
+  <meta name="theme-color" content="#0A2540">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph (link previews) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Galatico Studios">
+  <meta property="og:title" content="Our work | Galatico Studios">
+  <meta property="og:description" content="Case studies from Galatico Studios: heritage AR, location-based games and audio tours at Avebury, on-device AI narrative, and research projects with universities.">
+  <meta property="og:url" content="https://www.galaticostudios.co.uk/Pages/work.html">
+  <meta property="og:image" content="https://www.galaticostudios.co.uk/assets/media/games/echoes-of-avebury/BookLoading.png">
+  <meta property="og:image:alt" content="Illustrated leather-bound book from Echoes of Avebury">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261207">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261207">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261207">
+  <link rel="stylesheet" href="../assets/css/pages/work.css?v=20261207">
+  <!-- Marks the page as JS-enabled before first paint, so scroll-reveal
+       content is only hidden when the script that reveals it will run. -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="site-logo">
+        <img src="../assets/media/logo/Galatico_Studios_B2B_Logo_White.png" alt="Galatico Studios logo">
+        <span class="site-logo-text">Galatico Studios</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <ul>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="work.html" aria-current="page">Work</a></li>
+          <li><a href="our-games.html">Our Games</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+
+      <!-- Book a call: booking link is in the href. If it changes, update every
+           data-book-call link on every page and BOOKING_URL in assets/js/main.js. -->
+      <a class="btn btn-primary header-cta" href="https://calendar.app.google/N51t591p4YiT4uPQA" target="_blank" rel="noopener" data-book-call>Book a call</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">Work</p>
+        <h1>Projects we've designed, built and shipped.</h1>
+        <p class="page-hero-lead">Heritage apps, AR storytelling and on-device AI. Open any project to see the challenge, what we built, the tech and the outcome.</p>
+      </div>
+    </section>
+
+    <!-- Case studies. Each card expands (<details>) to show
+         Challenge -> What we built -> Tech -> Outcome, plus images.
+         Never invent client names, numbers, quotes or outcomes. Rows without confirmed
+         content are left out (with a TODO comment) rather than shown empty.
+         Echoes of Avebury was contracted by Bournemouth University (LogaCulture
+         project); Tales of Flint by the University of Southampton. Both were
+         delivered at a National Trust site: say we worked *with* the National
+         Trust, not *for* it.
+         Neolithic Trails is hidden from the site (Michael, 2026-12-07). Its case
+         study can be restored from git history; old #neolithic-trails links
+         land on the top of this page. -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="case-grid">
+
+          <article class="card case" id="echoes-of-avebury">
+            <img class="card-media" style="object-position: 50% 45%;" src="../assets/media/games/echoes-of-avebury/EchoesARView.png" alt="Echoes of Avebury on a phone: an AR character in Victorian dress stands on a cobbled path at Avebury, with dialogue options on screen" loading="lazy">
+            <div class="card-body">
+              <p class="card-meta">Bournemouth University &middot; LogaCulture &middot; Avebury (National Trust site) &middot; Heritage AR</p>
+              <h2>Echoes of Avebury</h2>
+              <p>A mixed-reality detective mystery that has visitors explore Avebury and gather clues on site.</p>
+              <ul class="platform-tags"><li class="platform-tag">Mobile</li><li class="platform-tag">AR</li><li class="platform-tag">GPS</li></ul>
+              <details class="case-details">
+                <summary>Read the case study</summary>
+                <dl class="case-facts">
+                  <!-- Challenge copy from Michael (2026-12-06); may be revised. -->
+                  <dt>Challenge</dt>
+                  <dd>Create an interactive, location-based experience suitable for all ages that gets visitors moving around the Avebury site in an interesting way.</dd>
+                  <dt>What we built</dt>
+                  <dd>An immersive mixed-reality experience that casts visitors as a detective investigating a mystery hidden within the ancient landscape of Avebury. Visitors explore the site, meet characters in AR, gather clues and help resolve a dispute that spans thousands of years.</dd>
+                  <dt>Tech</dt>
+                  <!-- TODO: confirm full tech stack (e.g. Unity, AR framework) -->
+                  <dd>Mobile app with AR and GPS.</dd>
+                  <!-- TODO: Outcome for Echoes of Avebury (only real, confirmed results). Add <dt>Outcome</dt><dd>...</dd> here. -->
+                </dl>
+                <div class="case-gallery">
+                  <img src="../assets/media/games/echoes-of-avebury/LogaStone.png" alt="AR view of a standing stone in a grassy field, with a dialogue box from the Elder Stone saying 'Hello, Traveller'" loading="lazy">
+                  <img src="../assets/media/games/echoes-of-avebury/2DBirdGame.png" alt="Echoes of Avebury puzzle: a stone archway grid of coloured panels with matching symbols on white doves" loading="lazy">
+                  <img src="../assets/media/games/echoes-of-avebury/BookLoading.png" alt="Echoes of Avebury loading screen: an illustrated leather-bound book with a stone circle design on the cover" loading="lazy">
+                </div>
+              </details>
+            </div>
+          </article>
+
+          <article class="card case" id="tales-of-flint">
+            <img class="card-media is-contain" src="../assets/media/games/tales-of-flint/tales_of_flint_app_icon_432.png" alt="Tales of Flint app icon" loading="lazy">
+            <div class="card-body">
+              <p class="card-meta">University of Southampton &middot; Avebury (National Trust site) &middot; Audio tour</p>
+              <h2>Tales of Flint</h2>
+              <p>An audio walk where the story adapts to each visitor's walking pace.</p>
+              <ul class="platform-tags"><li class="platform-tag">Mobile</li><li class="platform-tag">Audio</li></ul>
+              <details class="case-details">
+                <summary>Read the case study</summary>
+                <dl class="case-facts">
+                  <!-- Challenge copy from Michael (2026-12-06); may be revised. -->
+                  <dt>Challenge</dt>
+                  <dd>The University of Southampton asked us to change the way audio is delivered to visitors, adapting it to their walking speed.</dd>
+                  <dt>What we built</dt>
+                  <dd>An audio experience where the story adapts to the visitor's walking pace. Visitors walk the same routes our ancestors did 5,000 years ago, uncovering tales from six different periods of time.</dd>
+                  <dt>Tech</dt>
+                  <dd>Mobile app with adaptive audio that responds to the visitor's walking speed.</dd>
+                  <!-- TODO: Outcome for Tales of Flint (only real, confirmed results). Add <dt>Outcome</dt><dd>...</dd> here. -->
+                </dl>
+                <!-- TODO: Tales of Flint screenshots -->
+              </details>
+            </div>
+          </article>
+
+          <article class="card case" id="mythmaker">
+            <!-- TODO: MythMaker screenshot. Until then this styled panel stands in for an image. -->
+            <div class="card-media card-media-text" role="img" aria-label="Illustration: MythMaker turns the command 'light lantern' into a line of story">
+              <span class="t-in">&gt; light lantern</span>
+              <span class="t-out">The lantern flares again. Somewhere below, something begins to stir&hellip;</span>
+            </div>
+            <div class="card-body">
+              <p class="card-meta">Derailed Technologies &middot; R&amp;D &middot; On-device AI</p>
+              <h2>MythMaker</h2>
+              <p>On-device AI that turns what players do into the story, running locally on PC and Android.</p>
+              <ul class="platform-tags"><li class="platform-tag">LLamaSharp</li><li class="platform-tag">CUDA</li><li class="platform-tag">Windows</li><li class="platform-tag">Android</li></ul>
+              <details class="case-details">
+                <summary>Read the case study</summary>
+                <dl class="case-facts">
+                  <!-- Approved summary (Michael, 2026-12-07). Client R&D for Derailed
+                       Technologies Limited. Don't add claims; no cost or performance
+                       figures until the results document is finished. -->
+                  <dt>Challenge</dt>
+                  <dd>Run a language model locally on PC and on mobile (ARM phones), and use it to keep what players actually do part of the narrative, without relying on a cloud AI service.</dd>
+                  <dt>What we built</dt>
+                  <dd>An AI pipeline that runs entirely on the device. The game notices what a player does a lot, such as breaking pots, and records it as a legend. The model then chooses from a set of levers the developer has designed, and pulls them at runtime to change the game. Developers stay in control: the AI can only act through the tools they give it. Our test bed is Zork, on Windows and Android.</dd>
+                  <dt>Tech</dt>
+                  <dd>Local language model inference in C# and .NET with LLamaSharp, on NVIDIA GPUs with CUDA and on CPU, including ARM phones.</dd>
+                  <dt>Status</dt>
+                  <dd>First research phase. The pipeline works end to end on PC and mobile. We're now testing whether it beats a cloud model on quality and cost, and writing up the results.</dd>
+                  <dt>What it taught us</dt>
+                  <dd>How to deploy models locally on GPU or CPU, on PCs and phones; where an AI agent pipeline can be improved; the limits of small models and which models suit which tasks; and how to compare the real cost of local and cloud AI.</dd>
+                  <!-- TODO: MythMaker outcome, once the results document (quality and cost of local vs cloud) is finished. Add <dt>Outcome</dt><dd>...</dd> here. -->
+                </dl>
+              </details>
+            </div>
+          </article>
+
+          <!-- id kept as "university-partnerships" so existing links still work.
+               Avoid the word "partner(ship)": it has a specific legal meaning
+               in the UK. The universities contracted us for these projects. -->
+          <article class="card case" id="university-partnerships">
+            <div class="card-media card-media-logos">
+              <img src="../assets/media/logos/bournemouth-university-logo-.png" alt="Bournemouth University logo" loading="lazy">
+              <img src="../assets/media/logos/University_of_Southampton_Logo.png" alt="University of Southampton logo" loading="lazy">
+            </div>
+            <div class="card-body">
+              <p class="card-meta">Bournemouth &amp; Southampton &middot; Research projects</p>
+              <h2>University research projects</h2>
+              <p>We work with Bournemouth University and the University of Southampton to design, build and deliver interactive projects.</p>
+              <ul class="platform-tags"><li class="platform-tag">Research</li><li class="platform-tag">Delivery</li></ul>
+              <details class="case-details">
+                <summary>Read the case study</summary>
+                <dl class="case-facts">
+                  <!-- TODO: university research projects. Add <dt>Challenge</dt> (which projects, what each
+                       university needed), <dt>What we built</dt> and <dt>Tech</dt> rows here once written. -->
+                  <dt>What we built</dt>
+                  <dd>Visitor experiences at Avebury, a National Trust site, including <a href="#echoes-of-avebury">Echoes of Avebury</a> for Bournemouth University's LogaCulture project and <a href="#tales-of-flint">Tales of Flint</a> for the University of Southampton.</dd>
+                  <dt>Outcome</dt>
+                  <dd>
+                    <blockquote class="case-quote">
+                      <p>"Most studios offer a set window for delivery and pack up as soon as the time expires. With Galatico, you get the opposite."</p>
+                      <cite>Jack Brett, Bournemouth University</cite>
+                    </blockquote>
+                    <blockquote class="case-quote">
+                      <p>"It took away all of the pressure of implementing, designing, and delivering it ourselves, allowing us to focus on the design aspects."</p>
+                      <cite>Dr David Millard, Southampton University</cite>
+                    </blockquote>
+                  </dd>
+                </dl>
+              </details>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <h2>Want something like this for your organisation?</h2>
+          <p>Tell us about your site, event or idea. We'll tell you honestly what's possible.</p>
+          <div class="cta-actions">
+            <!-- Book a call: opens the Google Calendar booking page -->
+            <a class="btn btn-primary" href="https://calendar.app.google/N51t591p4YiT4uPQA" target="_blank" rel="noopener" data-book-call>Book a call</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // Links like work.html#mythmaker open that case study straight away.
+      (function () {
+        function openFromHash() {
+          var target = location.hash && document.getElementById(location.hash.slice(1));
+          var details = target && target.querySelector("details");
+          if (details) details.open = true;
+        }
+        openFromHash();
+        window.addEventListener("hashchange", openFromHash);
+      })();
+    </script>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-social">
+        <a href="https://instagram.com/galaticostudiosofficial" target="_blank" rel="noopener noreferrer" aria-label="Galatico Studios on Instagram">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1"></circle>
+          </svg>
+        </a>
+        <a href="https://youtube.com/@GalaticoStudiosOfficial" target="_blank" rel="noopener noreferrer" aria-label="Galatico Studios on YouTube">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+            <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"></polygon>
+          </svg>
+        </a>
+      </div>
+
+      <nav class="footer-legal" aria-label="Legal">
+        <ul>
+          <li><a href="legal-notice.html">Legal Notice</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-and-conditions.html">Terms and Conditions</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <p class="footer-bottom">&copy; <span class="current-year"></span> Galatico Studios Ltd. All rights reserved.</p>
+  </footer>
+
+  <div class="cookie-banner" id="cookie-banner" hidden>
+    <p>We use minimal cookies to remember your preferences. No tracking, no third-party ads.</p>
+    <div class="cookie-banner-actions">
+      <button class="btn btn-secondary" id="cookie-decline" type="button">Decline</button>
+      <button class="btn btn-primary" id="cookie-accept" type="button">Accept</button>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js?v=20261207" defer></script>
+  <script src="../assets/js/cookie-consent.js?v=20261207" defer></script>
+</body>
+</html>

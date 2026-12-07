@@ -1,25 +1,130 @@
 /*
   our-games.css
   -------------
-  Styling specific to our-games.html: the full games grid page intro and
-  layout tweaks for a larger card grid than the homepage preview.
+  Styling specific to Pages/our-games.html: one section per game we own,
+  with its trailer, pitch, key facts, review and screenshots.
 */
 
-.games-page-intro {
-  text-align: center;
-  max-width: 60ch;
-  margin: 0 auto var(--space-lg);
+.game {
+  scroll-margin-top: 72px;
 }
 
-.games-grid {
+.game-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.game-head .kicker {
+  justify-content: flex-start;
+}
+
+.game-head h2 {
+  font-size: var(--fs-2xl);
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.game-trailer {
+  margin-bottom: var(--space-lg);
+}
+
+.game-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: var(--space-lg);
+  align-items: start;
 }
 
-/* The "Learn more" button in each card links to our-games.html, which is
-   this page - so on the full grid it would just be a no-op link back to
-   itself. Hide it here; it still shows up in the homepage preview. */
-.games-grid .game-card-body .btn {
-  display: none;
+.game-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.game-tagline {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.game-review {
+  margin-top: var(--space-sm);
+}
+
+.game-facts {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.game-facts img {
+  width: 100%;
+  aspect-ratio: 1232 / 706;
+  object-fit: cover;
+}
+
+.game-facts dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-xs) var(--space-md);
+  padding: var(--space-md);
+}
+
+.game-facts dt {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.game-facts dd {
+  margin: 0;
+  color: var(--text-body);
+  overflow-wrap: anywhere;
+}
+
+.game-shot {
+  margin-top: var(--space-lg);
+}
+
+.game-shot img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.game-shot figcaption {
+  margin-top: var(--space-xs);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.games-note {
+  max-width: 70ch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.games-note h2 {
+  font-size: var(--fs-lg);
+}
+
+@media (max-width: 860px) {
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-actions .btn {
+    flex: 1 1 100%;
+  }
 }

@@ -3,19 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galatico Studios | Independent UK Games Studio</title>
-  <meta name="description" content="Galatico Studios is an independent UK games studio delivering gameplay-first, systems-driven experiences across PC, mobile and augmented reality (AR).">
+  <title>Galatico Studios | Heritage, Event &amp; On-Device AI Apps, UK</title>
+  <meta name="description" content="Galatico Studios is a UK studio building AR, audio and location-based apps for heritage sites, events and attractions, and on-device AI that runs offline on phones and PCs. Proven at Avebury.">
+  <link rel="canonical" href="https://www.galaticostudios.co.uk/">
   <link rel="icon" href="assets/media/logo/Galatico_Studios_B2B_Logo_Black.ico" sizes="any">
+  <meta name="theme-color" content="#0A2540">
   <link rel="manifest" href="site.webmanifest">
+
+  <!-- Open Graph (link previews) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Galatico Studios">
+  <meta property="og:title" content="Galatico Studios | Heritage, Event &amp; On-Device AI Apps, UK">
+  <meta property="og:description" content="Galatico Studios is a UK studio building AR, audio and location-based apps for heritage sites, events and attractions, and on-device AI that runs offline on phones and PCs. Proven at Avebury.">
+  <meta property="og:url" content="https://www.galaticostudios.co.uk/">
+  <meta property="og:image" content="https://www.galaticostudios.co.uk/assets/media/logo/Galatico_Studios_B2B_Logo_Black.png">
+  <meta property="og:image:alt" content="Galatico Studios logo">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Galatico Studios",
+    "legalName": "Galatico Studios Ltd",
+    "url": "https://www.galaticostudios.co.uk/",
+    "logo": "https://www.galaticostudios.co.uk/assets/media/logo/Galatico_Studios_B2B_Logo_Black.png",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "71-75 Shelton Street, Covent Garden",
+      "addressLocality": "London",
+      "postalCode": "WC2H 9JQ",
+      "addressCountry": "GB"
+    },
+    "sameAs": [
+      "https://instagram.com/galaticostudiosofficial",
+      "https://youtube.com/@GalaticoStudiosOfficial"
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/base.css">
-  <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/pages/home.css">
+  <link rel="stylesheet" href="assets/css/base.css?v=20261207">
+  <link rel="stylesheet" href="assets/css/layout.css?v=20261207">
+  <link rel="stylesheet" href="assets/css/components.css?v=20261207">
+  <link rel="stylesheet" href="assets/css/pages/home.css?v=20261207">
+  <!-- Marks the page as JS-enabled before first paint, so scroll-reveal
+       content is only hidden when the script that reveals it will run. -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -24,7 +60,7 @@
     <div class="container">
       <a href="index.html" class="site-logo">
         <img src="assets/media/logo/Galatico_Studios_B2B_Logo_White.png" alt="Galatico Studios logo">
-        Galatico Studios
+        <span class="site-logo-text">Galatico Studios</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
@@ -35,133 +71,189 @@
 
       <nav class="main-nav" id="main-nav" aria-label="Primary">
         <ul>
-          <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="Pages/services.html">Services</a></li>
+          <li><a href="Pages/work.html">Work</a></li>
           <li><a href="Pages/our-games.html">Our Games</a></li>
-          <li><a href="mailto:msmith@galaticostudios.co.uk">Contact</a></li>
+          <li><a href="Pages/about.html">About</a></li>
         </ul>
       </nav>
+
+      <!-- Book a call: booking link is in the href. If it changes, update every
+           data-book-call link on every page and BOOKING_URL in assets/js/main.js. -->
+      <a class="btn btn-primary header-cta" href="https://calendar.app.google/N51t591p4YiT4uPQA" target="_blank" rel="noopener" data-book-call>Book a call</a>
     </div>
   </header>
 
-  <!-- Showreel banner: plays like a silent, looping GIF - no controls, no
-       audio, no way for the visitor to pause/stop it. YouTube params do the
-       same job the old <video> attributes did (autoplay+mute so the browser
-       allows autoplay, loop, no controls/branding/related videos); `playlist`
-       repeating the video ID is required by YouTube for `loop` to work on a
-       single video. `pointer-events: none` on the wrapper (see home.css)
-       blocks clicks so visitors can't pause it or jump to YouTube.
-
-       The poster image stays on top of the embed while it buffers, and
-       showreel.js (via the YouTube IFrame API) only fades it out once the
-       stream has had time to ramp up to full quality - otherwise visitors
-       see YouTube's usual low-res-then-sharpen ramp-up and its paused/
-       buffering overlay (big play button + skip icons) right at the start. -->
-  <section class="showreel-banner">
-    <div class="showreel-video-wrap">
-      <iframe
-        id="showreel-player"
-        class="showreel-video"
-        src="https://www.youtube-nocookie.com/embed/i--u93cdIic?autoplay=1&mute=1&loop=1&playlist=i--u93cdIic&controls=0&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&fs=0&playsinline=1&enablejsapi=1"
-        title="Galatico Studios showreel"
-        frameborder="0"
-        allow="autoplay; encrypted-media"
-        referrerpolicy="strict-origin-when-cross-origin"
-      ></iframe>
-      <img
-        class="showreel-poster"
-        src="assets/media/games/Galatico/Screenshot 2026-02-26 223201.png"
-        alt=""
-      >
-    </div>
-  </section>
-
   <main id="main-content">
-    <!-- Hero: .hero is full-width so its background texture stretches edge
-         to edge on every screen size; .hero-inner (which also gets
-         .container's max-width/padding) keeps the actual text narrower and
-         centered on top of it. -->
+    <!-- 1. Hero: services-led, solid navy, no video. -->
     <section class="hero">
-      <div class="hero-inner container">
-        <p class="kicker">PC &bull; Mobile &bull; XR</p>
-        <h1>Galatico Studios is an independent UK games studio delivering gameplay-first, systems-driven experiences across PC, mobile and augmented reality (AR).</h1>
-        <p>We build games where the systems do the storytelling - and the fun comes first.</p>
+      <div class="container hero-inner">
+        <h1>Software people actually want to use!</h1>
+        <p class="hero-lead">A UK software development studio with a games background, building interactive apps for heritage sites, events and teams stuck with tired software.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="Pages/our-games.html">View Our Games</a>
-          <a class="btn btn-secondary" href="mailto:msmith@galaticostudios.co.uk">Get in Touch</a>
+          <a class="btn btn-primary" href="Pages/work.html">See our work</a>
+          <!-- Talk to us: opens the Google Calendar booking page -->
+          <a class="btn btn-outline-light" href="https://calendar.app.google/N51t591p4YiT4uPQA" target="_blank" rel="noopener" data-book-call>Talk to us</a>
         </div>
       </div>
     </section>
 
-    <!-- Companies We've Worked With: a horizontally auto-scrolling, looping
-         logo strip. Add/remove logos in the `logos` array in
-         assets/js/logos-data.js - renderLogoScroll() handles duplicating
-         them so the CSS animation loops without a visible jump. -->
-    <section class="logo-scroll-section">
+    <!-- 2. What we do: one trade, three offers. Each card links to its anchor
+         on the Services page; business software is a secondary offer and only
+         gets the "Also from us" line underneath. -->
+    <section class="section section-alt" aria-labelledby="what-we-do-heading">
+      <div class="container">
+        <div class="section-heading">
+          <p class="kicker">What we do</p>
+          <h2 id="what-we-do-heading">Solutions built for the real world.</h2>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-body">
+              <h3><a class="card-link" href="Pages/services.html#heritage">Heritage &amp; visitor experiences</a></h3>
+              <p>AR storytelling, audio tours and GPS trails that get visitors exploring your site.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <h3><a class="card-link" href="Pages/services.html#events">Event apps &amp; visitor data</a></h3>
+              <p>Help visitors find what they came for, and see how people move through your event.</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <h3><a class="card-link" href="Pages/services.html#ai">On-device AI</a></h3>
+              <p>AI that runs on the phone or PC, works offline and keeps data on the device. Running today in MythMaker.</p>
+            </div>
+          </article>
+        </div>
+        <p class="also-from-us"><a href="Pages/services.html#software">Also from us: modern business software and full-stack web and mobile apps, built with games-grade UX.</a></p>
+      </div>
+    </section>
+
+    <!-- 3. Selected work. Full case studies live on Pages/work.html.
+         Avebury projects: Echoes of Avebury for Bournemouth University
+         (LogaCulture), Tales of Flint for the University of Southampton; both
+         delivered at a National Trust site.
+         Neolithic Trails is hidden from the site (Michael, 2026-12-07); its card
+         can be restored from git history. -->
+    <section class="section" aria-labelledby="selected-work-heading">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="kicker">Selected work</p>
+            <h2 id="selected-work-heading">Projects we've shipped.</h2>
+          </div>
+          <a class="text-link" href="Pages/work.html">All work <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <img class="card-media" style="object-position: 50% 45%;" src="assets/media/games/echoes-of-avebury/EchoesARView.png" alt="Echoes of Avebury on a phone: an AR character in Victorian dress stands on a cobbled path at Avebury, with dialogue options on screen" loading="lazy">
+            <div class="card-body">
+              <p class="card-meta">LogaCulture &middot; Avebury &middot; Heritage AR</p>
+              <h3><a class="card-link" href="Pages/work.html#echoes-of-avebury">Echoes of Avebury</a></h3>
+              <p>A mixed-reality detective mystery that has visitors explore Avebury and gather clues on site.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-media is-contain" src="assets/media/games/tales-of-flint/tales_of_flint_app_icon_432.png" alt="Tales of Flint app icon" loading="lazy">
+            <div class="card-body">
+              <p class="card-meta">Southampton &middot; Avebury &middot; Audio tour</p>
+              <h3><a class="card-link" href="Pages/work.html#tales-of-flint">Tales of Flint</a></h3>
+              <p>An audio walk where the story adapts to each visitor's walking pace.</p>
+            </div>
+          </article>
+          <article class="card">
+            <!-- TODO: MythMaker screenshot. Until then this styled panel stands in for an image. -->
+            <div class="card-media card-media-text" role="img" aria-label="Illustration: MythMaker turns the command 'light lantern' into a line of story">
+              <span class="t-in">&gt; light lantern</span>
+              <span class="t-out">The lantern flares again. Somewhere below, something begins to stir&hellip;</span>
+            </div>
+            <div class="card-body">
+              <p class="card-meta">Derailed Technologies &middot; R&amp;D &middot; On-device AI</p>
+              <h3><a class="card-link" href="Pages/work.html#mythmaker">MythMaker</a></h3>
+              <p>On-device AI that turns what players do into the story, running locally on PC and Android.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Clients / partners: a horizontally auto-scrolling, looping logo
+         strip. Add/remove logos in the logos array in assets/js/logos-data.js;
+         renderLogoScroll() handles duplicating them so the CSS animation
+         loops without a visible jump. -->
+    <section class="logo-scroll-section section-alt" aria-labelledby="logos-heading">
       <div class="container section-heading">
-        <p class="kicker">People We've Worked With</p>
+        <h2 class="kicker" id="logos-heading">People We've Worked With</h2>
       </div>
       <div class="logo-scroll">
         <div class="logo-scroll-track" id="logo-scroll-track"></div>
       </div>
     </section>
 
-    <!-- Our Approach -->
-    <section class="section container">
-      <div class="section-heading">
-        <p class="kicker">Our Approach</p>
-        <h2>How we build.</h2>
-      </div>
-      <div class="approach-grid">
-        <article class="approach-card">
-          <h3>System Driven Design</h3>
-          <p>We build gameplay-first experiences, letting narrative emerge naturally through play.</p>
-        </article>
-        <article class="approach-card">
-          <h3>Collaborative Development</h3>
-          <p>We collaborate closely with our clients while taking full ownership of the game development. We focus on what we do best, so you can focus on what you do best!</p>
-        </article>
-        <article class="approach-card">
-          <h3>Follow the Fun</h3>
-          <p>We prioritize creating engaging, enjoyable experiences that keep players coming back for more.</p>
-        </article>
+    <!-- 5. How we work (short version; the Services page has the full steps). -->
+    <section class="section" aria-labelledby="how-we-work-heading">
+      <div class="container">
+        <div class="section-heading">
+          <p class="kicker">How we work</p>
+          <h2 id="how-we-work-heading">From first chat to launch and beyond.</h2>
+        </div>
+        <ol class="steps reveal">
+          <li class="st-step" style="--i:0"><span class="st-dot">1</span><h3>Talk</h3><p>Tell us what you need. We'll give you honest, experienced and professional advice that suits your budget.</p></li>
+          <li class="st-step" style="--i:1"><span class="st-dot">2</span><h3>Prototype</h3><p>We build something you can try early, so decisions come from real use, not guesswork.</p></li>
+          <li class="st-step" style="--i:2"><span class="st-dot">3</span><h3>Build</h3><p>Short iterations, regular builds and check-ins. You always know where the project stands.</p></li>
+          <li class="st-step" style="--i:3"><span class="st-dot">4</span><h3>Launch &amp; Support</h3><p>We help you release, then stay around for fixes, updates and support.</p></li>
+        </ol>
       </div>
     </section>
 
-
-
-    <!-- Testimonials -->
-    <section class="section container">
-      <div class="section-heading">
-        <p class="kicker">Testimonials</p>
-        <h2>What people say.</h2>
-      </div>
-      <div class="testimonial-grid">
-        <blockquote class="testimonial-card">
-          <p>"Most studios offer a set window for delivery and pack up as soon as the time expires. With Galatico, you get the opposite."</p>
-          <cite>Jack Brett, Bournemouth University</cite>
-        </blockquote>
-        <blockquote class="testimonial-card">
-          <p>"It took away all of the pressure of implementing, designing, and delivering it ourselves, allowing us to focus on the design aspects."</p>
-          <cite>Dr David Millard, Southampton University</cite>
-        </blockquote>
-        <blockquote class="testimonial-card">
-          <p>"The devs actually care about the play experience and pour their love into the level design."</p>
-          <cite>Player Review</cite>
-        </blockquote>
+    <!-- 6. Testimonials (client quotes only; the player review is on the Our Games page). -->
+    <section class="section section-alt" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-heading">
+          <p class="kicker">Testimonials</p>
+          <h2 id="testimonials-heading">What our clients say.</h2>
+        </div>
+        <div class="testimonial-grid">
+          <blockquote class="testimonial-card">
+            <p>"Most studios offer a set window for delivery and pack up as soon as the time expires. With Galatico, you get the opposite."</p>
+            <cite>Jack Brett, Bournemouth University</cite>
+          </blockquote>
+          <blockquote class="testimonial-card">
+            <p>"It took away all of the pressure of implementing, designing, and delivering it ourselves, allowing us to focus on the research aspects."</p>
+            <cite>Dr David Millard, Southampton University</cite>
+          </blockquote>
+        </div>
       </div>
     </section>
 
-    <!-- Featured Games -->
-    <section class="section container">
-      <div class="section-heading">
-        <p class="kicker">Our Games</p>
-        <h2>Featured Games</h2>
+    <!-- 7. Our Games: deliberately small band, proof that we ship polished work. -->
+    <section class="section" aria-labelledby="our-games-heading">
+      <div class="container">
+        <div class="games-band">
+          <img class="games-band-art" src="assets/media/games/Galatico/GALATICO_MainCapsule.png" alt="Galatico key art showing the GALATICO title logo" loading="lazy">
+          <div class="games-band-copy">
+            <p class="kicker">Our Games</p>
+            <h2 id="our-games-heading">We make our own games too.</h2>
+            <p><strong>Galatico</strong> is our high-tempo movement shooter for PC, inspired by the best shooters of the 90s. Shipping our own games keeps our craft sharp for client work.</p>
+            <a class="text-link" href="Pages/our-games.html#galatico">See Galatico <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
       </div>
-      <!-- Cards below are injected by games-data.js via renderGameCards() -->
-      <div class="featured-games-grid" id="featured-games"></div>
-      <div class="section-heading" style="margin-top: var(--space-lg); margin-bottom: 0;">
-        <a class="btn btn-secondary" href="Pages/our-games.html">See All Games</a>
+    </section>
+
+    <!-- 8. Contact CTA -->
+    <section class="section section-alt" aria-labelledby="contact-cta-heading">
+      <div class="container">
+        <div class="cta-band">
+          <h2 id="contact-cta-heading">Have a project in mind?</h2>
+          <p>Tell us what you're planning. A short call is usually the quickest way to find out whether we're the right fit.</p>
+          <div class="cta-actions">
+            <!-- Book a call: opens the Google Calendar booking page -->
+            <a class="btn btn-primary" href="https://calendar.app.google/N51t591p4YiT4uPQA" target="_blank" rel="noopener" data-book-call>Book a call</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -180,12 +272,6 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <rect x="2" y="5" width="20" height="14" rx="4"></rect>
             <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"></polygon>
-          </svg>
-        </a>
-        <a href="mailto:msmith@galaticostudios.co.uk" aria-label="Email Galatico Studios">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-            <path d="M3 7l9 6 9-6"></path>
           </svg>
         </a>
       </div>
@@ -212,29 +298,13 @@
     </div>
   </div>
 
-  <script src="assets/js/games-data.js" defer></script>
-  <script src="assets/js/logos-data.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/cookie-consent.js" defer></script>
-  <script src="assets/js/showreel.js" defer></script>
-  <!-- Not deferred: this just registers the async YouTube IFrame API loader,
-       which calls window.onYouTubeIframeAPIReady (defined in showreel.js)
-       whenever it finishes loading - there's no ordering requirement since
-       that fetch to youtube.com is always far slower than parsing our own
-       deferred scripts. -->
-  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="assets/js/logos-data.js?v=20261207" defer></script>
+  <script src="assets/js/main.js?v=20261207" defer></script>
+  <script src="assets/js/cookie-consent.js?v=20261207" defer></script>
   <script>
-    // `defer` only affects scripts that have a `src` - it does nothing on an
-    // inline script like this one, which otherwise runs immediately as the
-    // parser reaches it (before games-data.js/logos-data.js above have had
-    // a chance to run, even though they appear earlier in the file).
-    // Waiting for DOMContentLoaded guarantees those deferred scripts have
-    // already executed, so renderGameCards()/renderLogoScroll() definitely
-    // exist by the time we call them.
+    // Inline scripts ignore `defer`, so wait for DOMContentLoaded to be sure
+    // logos-data.js has run before calling renderLogoScroll().
     document.addEventListener("DOMContentLoaded", () => {
-      // Only render the first 3 games as a "featured" preview on the homepage.
-      // rootPrefix is "" because index.html lives at the repo root.
-      renderGameCards("featured-games", 3, "");
       renderLogoScroll("logo-scroll-track");
     });
   </script>

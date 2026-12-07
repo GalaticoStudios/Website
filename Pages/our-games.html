@@ -4,18 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Our Games | Galatico Studios</title>
-  <meta name="description" content="Explore the games from Galatico Studios: Galatico, Neolithic Trails, Echoes of Avebury, and Tales of Flint - gameplay-first experiences across mobile and AR.">
+  <meta name="description" content="Galatico is a high-tempo movement shooter for PC from Galatico Studios, inspired by the best shooters of the 90s. Out now on Steam. Watch the trailer and get the press kit.">
+  <link rel="canonical" href="https://www.galaticostudios.co.uk/Pages/our-games.html">
   <link rel="icon" href="../assets/media/logo/Galatico_Studios_B2B_Logo_Black.ico" sizes="any">
+  <meta name="theme-color" content="#0A2540">
   <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Open Graph (link previews) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Galatico Studios">
+  <meta property="og:title" content="Galatico | Our Games | Galatico Studios">
+  <meta property="og:description" content="Galatico is a high-tempo movement shooter for PC from Galatico Studios, inspired by the best shooters of the 90s. Out now on Steam. Watch the trailer and get the press kit.">
+  <meta property="og:url" content="https://www.galaticostudios.co.uk/Pages/our-games.html">
+  <meta property="og:image" content="https://www.galaticostudios.co.uk/assets/media/games/Galatico/GALATICO_MainCapsule.png">
+  <meta property="og:image:alt" content="Galatico key art">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/layout.css">
-  <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/pages/our-games.css">
+  <link rel="stylesheet" href="../assets/css/base.css?v=20261207">
+  <link rel="stylesheet" href="../assets/css/layout.css?v=20261207">
+  <link rel="stylesheet" href="../assets/css/components.css?v=20261207">
+  <link rel="stylesheet" href="../assets/css/pages/our-games.css?v=20261207">
+  <!-- Marks the page as JS-enabled before first paint, so scroll-reveal
+       content is only hidden when the script that reveals it will run. -->
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -24,7 +38,7 @@
     <div class="container">
       <a href="../index.html" class="site-logo">
         <img src="../assets/media/logo/Galatico_Studios_B2B_Logo_White.png" alt="Galatico Studios logo">
-        Galatico Studios
+        <span class="site-logo-text">Galatico Studios</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation menu">
@@ -35,25 +49,123 @@
 
       <nav class="main-nav" id="main-nav" aria-label="Primary">
         <ul>
-          <li><a href="../index.html">Home</a></li>
           <li><a href="services.html">Services</a></li>
+          <li><a href="work.html">Work</a></li>
           <li><a href="our-games.html" aria-current="page">Our Games</a></li>
-          <li><a href="mailto:msmith@galaticostudios.co.uk">Contact</a></li>
+          <li><a href="about.html">About</a></li>
         </ul>
       </nav>
+
+      <!-- Book a call: booking link is in the href. If it changes, update every
+           data-book-call link on every page and BOOKING_URL in assets/js/main.js. -->
+      <a class="btn btn-primary header-cta" href="https://calendar.app.google/N51t591p4YiT4uPQA" target="_blank" rel="noopener" data-book-call>Book a call</a>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="section container">
-      <div class="section-heading">
-        <h1>Our Games</h1>
-        <p class="games-page-intro">Gameplay-first experiences built around fun systems interacting. Shoot, explore, and discover!</p>
+    <section class="page-hero">
+      <div class="container">
+        <p class="kicker">Our Games</p>
+        <h1>Games made by Galatico Studios.</h1>
+        <p class="page-hero-lead">Alongside client work, we design, build and publish our own games. This page is for players, press and publishers.</p>
       </div>
-
-      <!-- Cards below are injected by games-data.js via renderGameCards() -->
-      <div class="games-grid" id="all-games"></div>
     </section>
+
+    <!-- One section per game we own. Currently that's Galatico. -->
+    <section class="section game" id="galatico" aria-labelledby="galatico-heading">
+      <div class="container">
+        <div class="game-head">
+          <div>
+            <p class="kicker">PC &middot; Movement shooter</p>
+            <h2 id="galatico-heading">Galatico</h2>
+          </div>
+          <div class="game-actions">
+            <a class="btn btn-primary" href="https://store.steampowered.com/app/3308220/Galatico/" target="_blank" rel="noopener noreferrer">Buy on Steam</a>
+            <a class="btn btn-secondary" href="https://impress.games/press-kit/galatico-studios" target="_blank" rel="noopener noreferrer">Press kit</a>
+          </div>
+        </div>
+
+        <!-- Trailer: a normal, visible player (controls on, no autoplay,
+             no mute/loop) on youtube-nocookie.com. -->
+        <div class="video-embed game-trailer">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/i--u93cdIic?rel=0"
+            title="Galatico trailer"
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="game-grid">
+          <div class="game-copy">
+            <p class="game-tagline">Boomer shooter with portals.</p>
+            <p>Blast your way to the top of GALATICO, a high-tempo movement shooter inspired by the best shooters of the 90s. Dismantle the gatekeepers of the universe's most powerful technology: Portals.</p>
+            <p>Clock in&hellip; it's time to trim the fat from GALATICO.</p>
+
+            <blockquote class="testimonial-card game-review">
+              <p>"The devs actually care about the play experience and pour their love into the level design."</p>
+              <cite>Player Review</cite>
+            </blockquote>
+          </div>
+
+          <aside class="game-facts" aria-label="Galatico at a glance">
+            <img src="../assets/media/games/Galatico/GALATICO_MainCapsule.png" alt="Galatico key art: a masked gunner with red goggles between glowing blue portals, above the GALATICO logo" loading="lazy">
+            <dl>
+              <dt>Platforms</dt>
+              <dd>PC (Steam)</dd>
+              <dt>Genre</dt>
+              <dd>Movement shooter</dd>
+              <dt>Status</dt>
+              <dd>Out now on Steam</dd>
+              <dt>Developer</dt>
+              <dd>Galatico Studios</dd>
+            </dl>
+          </aside>
+        </div>
+
+        <figure class="game-shot">
+          <img src="../assets/media/games/Galatico/galatico-gameplay-portal-rooftop.png" alt="Galatico gameplay: a glowing blue portal frame on an industrial rooftop under an orange sky, with brick walls and a fenced walkway" loading="lazy">
+          <figcaption>In-game screenshot</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Game development for publishers and studios. Moved here from the
+         Services page (2026-12-07): it isn't offered as a client service there.
+         Old services.html#game-development links redirect here. -->
+    <section class="section section-alt" id="publishers" aria-labelledby="publishers-heading">
+      <div class="container games-note">
+        <h2 id="publishers-heading">Working with publishers and studios</h2>
+        <p>We build complete games from concept to launch, or slot into your team. That covers end-to-end development, co-development of features, levels or systems, gameplay and systems programming, and porting and optimisation for mobile and PC.</p>
+        <a class="text-link" href="https://calendar.app.google/N51t591p4YiT4uPQA" target="_blank" rel="noopener" data-book-call>Talk to us <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container games-note">
+        <h2>Looking for Echoes of Avebury or Tales of Flint?</h2>
+        <p>Those were built for clients, so you'll now find them with the rest of our client projects.</p>
+        <a class="text-link" href="work.html">See our work <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </section>
+
+    <script>
+      // Old links to games that moved to the Work page (e.g.
+      // our-games.html#tales-of-flint) are forwarded to their case study.
+      // Neolithic Trails is hidden (2026-12-07), so its old link goes to the
+      // top of the Work page.
+      (function () {
+        var moved = ["echoes-of-avebury", "tales-of-flint"];
+        var slug = location.hash.slice(1);
+        if (moved.indexOf(slug) !== -1) {
+          location.replace("work.html#" + slug);
+        } else if (slug === "neolithic-trails") {
+          location.replace("work.html");
+        }
+      })();
+    </script>
   </main>
 
   <footer class="site-footer">
@@ -70,12 +182,6 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <rect x="2" y="5" width="20" height="14" rx="4"></rect>
             <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"></polygon>
-          </svg>
-        </a>
-        <a href="mailto:msmith@galaticostudios.co.uk" aria-label="Email Galatico Studios">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-            <path d="M3 7l9 6 9-6"></path>
           </svg>
         </a>
       </div>
@@ -100,18 +206,7 @@
     </div>
   </div>
 
-  <script src="../assets/js/games-data.js" defer></script>
-  <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/cookie-consent.js" defer></script>
-  <script>
-    // `defer` only affects scripts that have a `src` - it has no effect on an
-    // inline script like this one, so we wait for DOMContentLoaded to make
-    // sure games-data.js (loaded above with a real defer) has already run.
-    document.addEventListener("DOMContentLoaded", () => {
-      // Render every game (no limit) into the full grid.
-      // rootPrefix is "../" because this page lives in Pages/, not the repo root.
-      renderGameCards("all-games", undefined, "../");
-    });
-  </script>
+  <script src="../assets/js/main.js?v=20261207" defer></script>
+  <script src="../assets/js/cookie-consent.js?v=20261207" defer></script>
 </body>
 </html>

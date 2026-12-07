@@ -21,8 +21,9 @@
   position: absolute;
   top: -100%;
   left: var(--space-sm);
-  background: var(--color-accent);
-  color: #14100c;
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 600;
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-sm);
   z-index: 1000;
@@ -33,20 +34,24 @@
   top: var(--space-sm);
 }
 
-/* --- Site header / navigation ------------------------------------------ */
+/* --- Site header / navigation ------------------------------------------
+   Navy band shared by every page. Layout (left to right):
+   logo | nav links | "Book a call" button | hamburger (mobile only).
+   The Book a call button sits outside the collapsible nav so it stays
+   visible on mobile. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(10, 11, 13, 0.92);
-  backdrop-filter: blur(6px);
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--navy);
+  color: var(--white);
+  border-bottom: 1px solid var(--navy);
 }
 
 .site-header .container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--space-md);
   padding-block: var(--space-xs);
 }
 
@@ -54,16 +59,22 @@
   display: flex;
   align-items: center;
   gap: var(--space-xs);
+  margin-right: auto;
   font-family: var(--font-heading);
   font-size: var(--fs-md);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
+  color: var(--white);
 }
 
 .site-logo img {
   height: 40px;
   width: auto;
+}
+
+.header-cta {
+  white-space: nowrap;
 }
 
 /* Mobile nav toggle ("hamburger") button - hidden on wider screens.
@@ -73,6 +84,7 @@
   display: none;
   flex-direction: column;
   justify-content: space-between;
+  flex-shrink: 0;
   width: 28px;
   height: 20px;
 }
@@ -81,7 +93,7 @@
   display: block;
   height: 2px;
   width: 100%;
-  background-color: var(--color-text);
+  background-color: var(--white);
   border-radius: 2px;
 }
 
@@ -96,18 +108,33 @@
   font-size: var(--fs-sm);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--color-text-muted);
+  color: var(--navy-text-muted);
   transition: color 0.15s ease;
 }
 
 .main-nav a:hover,
 .main-nav a[aria-current="page"] {
-  color: var(--color-text);
+  color: var(--white);
 }
 
-@media (max-width: 640px) {
+.main-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+@media (max-width: 860px) {
+  /* Visual order on mobile: logo, Book a call, hamburger. (In the DOM the
+     hamburger comes before the menu so keyboard focus moves straight into
+     the links once it's opened.) */
   .nav-toggle {
     display: flex;
+    order: 2;
+  }
+
+  .header-cta {
+    order: 1;
   }
 
   .main-nav {
@@ -115,15 +142,18 @@
     top: 100%;
     left: 0;
     right: 0;
-    background-color: var(--color-bg-alt);
-    border-bottom: 1px solid var(--color-border);
+    background-color: var(--navy);
+    border-top: 1px solid var(--navy-border);
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.25s ease;
+    visibility: hidden;
+    transition: max-height 0.25s ease, visibility 0s linear 0.25s;
   }
 
   .main-nav.is-open {
-    max-height: 300px;
+    max-height: 400px;
+    visibility: visible;
+    transition: max-height 0.25s ease;
   }
 
   .main-nav ul {
@@ -143,9 +173,37 @@
   }
 }
 
+/* On narrow phones there isn't room for the logo wordmark, the Book a call
+   button and the hamburger side by side, so the wordmark text is hidden
+   visually (the logo image's alt text still names the studio). */
+@media (max-width: 480px) {
+  .site-header .container {
+    gap: var(--space-sm);
+  }
+
+  .site-logo-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .header-cta {
+    padding: 0.7em 1em;
+  }
+}
+
 /* --- Generic page sections ---------------------------------------------- */
 .section {
   padding-block: var(--space-xl);
+}
+
+/* Full-width section with the alternating light background. Put a
+   .container inside it to keep the content aligned. */
+.section-alt {
+  background-color: var(--surface-alt);
 }
 
 .section-heading {
@@ -157,6 +215,41 @@
   max-width: 60ch;
   margin-inline: auto;
   margin-top: var(--space-xs);
+}
+
+/* --- Page hero (navy band under the header on every page) ---------------- */
+.page-hero {
+  background-color: var(--navy);
+  color: var(--white);
+  padding-block: var(--space-xl);
+}
+
+.page-hero h1,
+.page-hero h2 {
+  color: var(--white);
+}
+
+.page-hero p {
+  color: var(--navy-text-muted);
+}
+
+.page-hero .kicker {
+  color: var(--navy-text-muted);
+}
+
+.page-hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  max-width: 22ch;
+}
+
+.page-hero-lead {
+  max-width: 60ch;
+  margin-top: var(--space-sm);
+  font-size: var(--fs-md);
+}
+
+.page-hero .kicker {
+  justify-content: flex-start;
 }
 
 /* Simple content page wrapper for legal/placeholder pages */
@@ -193,21 +286,23 @@
 }
 
 .page-content li {
-  color: var(--color-text-muted);
+  color: var(--text-body);
   margin-bottom: var(--space-xs);
 }
 
-/* --- Footer -------------------------------------------------------------- */
+/* --- Footer --------------------------------------------------------------
+   Navy, to match the header. */
 .site-footer {
-  border-top: 1px solid var(--color-border);
+  background-color: var(--navy);
+  color: var(--white);
   padding-block: var(--space-lg);
-  margin-top: var(--space-xl);
 }
 
 .footer-grid {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: var(--space-lg);
 }
 
@@ -222,14 +317,15 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--navy-border);
   border-radius: 50%;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  color: var(--white);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .footer-social a:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
+  border-color: var(--white);
+  background-color: var(--blue-hover);
 }
 
 .footer-legal ul {
@@ -239,21 +335,23 @@
 }
 
 .footer-legal a {
-  color: var(--color-text-muted);
+  color: var(--navy-text-muted);
   font-size: var(--fs-sm);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
-.footer-legal a:hover {
-  color: var(--color-accent);
+.footer-legal a:hover,
+.footer-legal a[aria-current="page"] {
+  color: var(--white);
+  text-decoration: underline;
 }
 
 .footer-bottom {
   margin-top: var(--space-lg);
   padding-top: var(--space-md);
-  border-top: 1px solid var(--color-border);
-  color: var(--color-text-muted);
+  border-top: 1px solid var(--navy-border);
+  color: var(--navy-text-muted);
   font-size: var(--fs-sm);
   text-align: center;
 }

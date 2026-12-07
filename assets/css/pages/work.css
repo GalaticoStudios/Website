@@ -1,0 +1,171 @@
+/*
+  work.css
+  --------
+  Styling specific to Pages/work.html: the case-study grid and the
+  expandable Challenge / What we built / Tech / Outcome details.
+*/
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-md);
+  align-items: start;
+}
+
+@media (max-width: 400px) {
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Leave room for the sticky header when jumping to #anchors */
+.case {
+  scroll-margin-top: 80px;
+}
+
+.case h2 {
+  font-size: var(--fs-lg);
+}
+
+/* An open case study spans the full row so its details have room. */
+.case:has(details[open]) {
+  grid-column: 1 / -1;
+}
+
+/* ...and its image moves into a side column so portrait phone screenshots
+   aren't cropped into a letterbox. */
+@media (min-width: 720px) {
+  .case:has(details[open]) {
+    flex-direction: row;
+  }
+
+  .case:has(details[open]) .card-media {
+    flex: 0 0 300px;
+    width: 300px;
+    height: auto;
+    aspect-ratio: auto;
+    max-height: 640px;
+    border-bottom: 0;
+    border-right: 1px solid var(--border);
+  }
+}
+
+.case-details {
+  margin-top: var(--space-sm);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-sm);
+}
+
+.case-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--blue-text);
+}
+
+.case-details summary:hover {
+  text-decoration: underline;
+}
+
+.case-details summary:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.case-facts {
+  display: grid;
+  grid-template-columns: minmax(120px, 160px) 1fr;
+  gap: var(--space-sm) var(--space-md);
+  margin: var(--space-md) 0 0;
+}
+
+.case-facts dt {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.case-facts dd {
+  margin: 0;
+  color: var(--text-body);
+}
+
+@media (max-width: 640px) {
+  .case-facts {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+
+  .case-facts dd {
+    margin-bottom: var(--space-sm);
+  }
+}
+
+.case-quote {
+  margin-bottom: var(--space-sm);
+  padding-left: var(--space-sm);
+  border-left: 3px solid var(--blue);
+}
+
+.case-quote p {
+  color: var(--text);
+}
+
+.case-quote cite {
+  font-style: normal;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.case-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.case-gallery img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-alt);
+}
+
+.case-gallery img.is-contain {
+  object-fit: contain;
+  padding: var(--space-sm);
+}
+
+/* Credit line under a gallery, e.g. when the artwork isn't ours. */
+.case-credit {
+  margin-top: var(--space-sm);
+}
+
+/* Two (or more) logos side by side in place of a card image, e.g. the
+   university research projects card. Stacks vertically when the card is
+   open and the media becomes a narrow side column. */
+.card-media-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.card-media-logos img {
+  max-width: 42%;
+  max-height: 72px;
+  object-fit: contain;
+}
+
+@media (min-width: 720px) {
+  .case:has(details[open]) .card-media-logos {
+    flex-direction: column;
+  }
+
+  .case:has(details[open]) .card-media-logos img {
+    max-width: 80%;
+  }
+}

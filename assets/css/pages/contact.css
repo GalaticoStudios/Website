@@ -1,0 +1,111 @@
+/*
+  contact.css
+  -----------
+  Styling specific to Pages/contact.html: the booking embed (shown once
+  BOOKING_URL is set in assets/js/main.js) and the email / enquiry list.
+*/
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.contact-booking,
+.contact-email {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.contact-booking h2,
+.contact-email h2 {
+  font-size: var(--fs-xl);
+}
+
+.booking-embed[hidden],
+.booking-fallback[hidden] {
+  display: none;
+}
+
+.booking-embed iframe {
+  display: block;
+  width: 100%;
+  min-height: 600px;
+  height: 75vh;
+  max-height: 900px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--white);
+}
+
+.booking-open {
+  margin-top: var(--space-xs);
+}
+
+.booking-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.contact-email {
+  padding: var(--space-md);
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.contact-address {
+  font-family: var(--font-heading);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.enquiry-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.enquiry-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.9rem;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.enquiry-list a::after {
+  content: "\2192";
+  color: var(--blue-text);
+}
+
+.enquiry-list a:hover {
+  border-color: var(--blue-text);
+  color: var(--blue-text);
+  text-decoration: none;
+}
+
+.contact-tip {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}
