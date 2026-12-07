@@ -50,11 +50,14 @@ assets/
 
 ## Editing content
 
-- **Book a call / Google Calendar**: set `BOOKING_URL` once at the top of
-  `assets/js/main.js`. Until it's changed from the `REPLACE_ME` placeholder, every
-  Book a call button stays a `mailto:` link and the booking embed on the Contact page
-  stays hidden. If the short link won't display inline, paste Google's embed URL into
-  `BOOKING_EMBED_URL` in the same file.
+- **Book a call / Google Calendar**: the booking link
+  (https://calendar.app.google/N51t591p4YiT4uPQA) is written into the `href` of every
+  `data-book-call` button on every page, and also set as `BOOKING_URL` at the top of
+  `assets/js/main.js`. If it changes, update both. `BOOKING_EMBED_URL` in the same file
+  is Google's `?gv=true` embed version, used for the calendar on the Contact page.
+- **After changing any CSS or JS file**: bump the `?v=` number on the `<link>` and
+  `<script>` tags in every page (it's the same on all of them, e.g. `?v=20261207`), so
+  browsers fetch the new file instead of a cached old one.
 - **Colours**: the CSS custom properties at the top of `assets/css/base.css` control
   the whole palette (navy header/hero/footer, white body). Use the variables rather
   than hex values in components.
