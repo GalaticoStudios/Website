@@ -204,11 +204,35 @@ that has waited a long time for light begins to stir...</span></pre>
       </div>
     </section>
 
-    <!-- Secondary offer: copy only, no visual. No portfolio yet, so no clients,
+    <!-- Secondary offer. No portfolio yet, so no clients,
          projects or results. TODO: add a first project as proof once there is one. -->
     <section class="section section-alt svc-block" id="software" aria-labelledby="software-heading">
       <span class="old-anchor" id="apps"></span>
-      <div class="container svc-grid svc-grid-single">
+      <div class="container svc-grid">
+        <!-- Interactive visual: a dated business app whose shapes animate into a
+             modern dashboard. Plays once when scrolled into view; the button
+             switches between the two. Behaviour in assets/js/services.js.
+             Starts in the modern state so it looks right without JavaScript. -->
+        <div class="viz viz-ui reveal is-modern" data-ui-morph>
+          <div class="ui-window" role="img" aria-label="Illustration: a dated grey office app with a cluttered table turns into a clean, modern dashboard">
+              <div class="ui-el ui-title" style="--i:0;--x:0%;--y:0%;--w:100%;--h:9%;--x2:0%;--y2:0%;--w2:22%;--h2:100%"></div>
+              <div class="ui-el ui-close ui-bevel" style="--i:1;--x:93.5%;--y:1.5%;--w:5%;--h:6%;--x2:91%;--y2:5%;--w2:4%;--h2:7.4%"></div>
+              <div class="ui-el ui-menu ui-accent" style="--i:2;--x:1%;--y:11%;--w:6%;--h:4%;--x2:4%;--y2:14%;--w2:14%;--h2:5%"></div>
+              <div class="ui-el ui-menu" style="--i:3;--x:8%;--y:11%;--w:6%;--h:4%;--x2:4%;--y2:22%;--w2:14%;--h2:5%"></div>
+              <div class="ui-el ui-menu" style="--i:4;--x:15%;--y:11%;--w:6%;--h:4%;--x2:4%;--y2:30%;--w2:14%;--h2:5%"></div>
+              <div class="ui-el ui-row ui-heading" style="--i:5;--x:1.5%;--y:18%;--w:93%;--h:9%;--x2:28%;--y2:6%;--w2:30%;--h2:5%"></div>
+              <div class="ui-el ui-row ui-card ui-accent" style="--i:6;--x:1.5%;--y:29%;--w:93%;--h:9%;--x2:28%;--y2:17%;--w2:21%;--h2:22%"></div>
+              <div class="ui-el ui-row ui-card" style="--i:7;--x:1.5%;--y:40%;--w:93%;--h:9%;--x2:51.5%;--y2:17%;--w2:21%;--h2:22%"></div>
+              <div class="ui-el ui-row ui-card" style="--i:8;--x:1.5%;--y:51%;--w:93%;--h:9%;--x2:75%;--y2:17%;--w2:21%;--h2:22%"></div>
+              <div class="ui-el ui-row ui-card" style="--i:9;--x:1.5%;--y:62%;--w:93%;--h:9%;--x2:28%;--y2:44%;--w2:68%;--h2:42%"></div>
+              <div class="ui-el ui-row ui-pill ui-accent" style="--i:10;--x:1.5%;--y:73%;--w:93%;--h:9%;--x2:75%;--y2:90%;--w2:21%;--h2:6%"></div>
+              <div class="ui-el ui-bar ui-bar-soft" style="--i:11;--x:95.5%;--y:18%;--w:3%;--h:64%;--x2:36%;--y2:68%;--w2:8%;--h2:14%"></div>
+              <div class="ui-el ui-bar ui-bevel" style="--i:12;--x:95.5%;--y:22%;--w:3%;--h:12%;--x2:49%;--y2:58%;--w2:8%;--h2:24%"></div>
+              <div class="ui-el ui-bar ui-bevel ui-bar-soft" style="--i:13;--x:72%;--y:86%;--w:12%;--h:8%;--x2:62%;--y2:64%;--w2:8%;--h2:18%"></div>
+              <div class="ui-el ui-bar ui-bevel" style="--i:14;--x:85.5%;--y:86%;--w:12%;--h:8%;--x2:75%;--y2:52%;--w2:8%;--h2:30%"></div>
+          </div>
+          <button class="ui-toggle" type="button">Show the old version</button>
+        </div>
         <div class="svc-copy">
           <p class="kicker">Also from us</p>
           <h2 id="software-heading">Modern business software</h2>

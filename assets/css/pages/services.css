@@ -444,10 +444,167 @@
   }
 }
 
-/* --- Secondary offer (business software): copy only, no visual ----------- */
-.svc-grid-single {
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 46rem;
+/* --- Business software visual: old UI morphs into a modern one ------------
+   Every shape is one absolutely positioned box with two sets of geometry
+   set inline: --x/--y/--w/--h (old app) and --x2/--y2/--w2/--h2 (modern
+   dashboard). Toggling .is-modern on .viz-ui swaps them and the CSS
+   transitions do the morph. Toggled by assets/js/services.js. */
+.viz-ui {
+  container-type: inline-size;
+  --ui-old: color-mix(in srgb, var(--text-muted) 30%, var(--white));
+  --ui-line: color-mix(in srgb, var(--text-muted) 70%, var(--white));
+  --ui-shadow: color-mix(in srgb, var(--navy) 14%, transparent);
+  --ui-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.ui-window {
+  position: absolute;
+  inset: 7% 6% 19% 6%;
+  overflow: hidden;
+  background: var(--ui-old);
+  border: 1px solid var(--ui-line);
+  border-radius: 0;
+  transition: background-color 0.7s var(--ui-ease), border-radius 0.7s var(--ui-ease), border-color 0.7s var(--ui-ease);
+}
+
+.ui-el {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  border-radius: 0;
+  transition-property: left, top, width, height, border-radius, background-color, box-shadow, border-color;
+  transition-duration: 0.8s;
+  transition-timing-function: var(--ui-ease);
+  transition-delay: calc(var(--i) * 45ms);
+}
+
+/* Old app */
+.ui-title { background: var(--navy-border); }
+.ui-menu { background: var(--ui-line); }
+.ui-bevel {
+  background: var(--ui-old);
+  box-shadow: inset -2px -2px 0 var(--ui-line), inset 2px 2px 0 var(--white);
+}
+.ui-bar:not(.ui-bevel) { background: color-mix(in srgb, var(--ui-line) 45%, var(--white)); }
+
+.ui-row {
+  background: var(--white);
+  border: 1px solid var(--ui-line);
+}
+
+/* Fake column lines and a line of "text" in each old table row */
+.ui-row::before,
+.ui-row::after {
+  content: "";
+  position: absolute;
+  transition: opacity 0.3s ease;
+}
+
+.ui-row::before {
+  left: 3%;
+  top: 35%;
+  width: 16%;
+  height: 30%;
+  background: var(--ui-line);
+}
+
+.ui-row::after {
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 24%, var(--ui-line) 24% calc(24% + 1px));
+}
+
+/* Modern dashboard */
+.is-modern .ui-window {
+  background: var(--surface-alt);
+  border-color: var(--border);
+  border-radius: 12px;
+}
+
+.is-modern .ui-el {
+  left: var(--x2);
+  top: var(--y2);
+  width: var(--w2);
+  height: var(--h2);
+  box-shadow: none;
+}
+
+.is-modern .ui-title { background: var(--navy); }
+.is-modern .ui-close { background: var(--blue); border-radius: 50%; }
+.is-modern .ui-menu { background: var(--navy-border); border-radius: 999px; }
+.is-modern .ui-row { border-color: transparent; }
+.is-modern .ui-row::before,
+.is-modern .ui-row::after { opacity: 0; }
+.is-modern .ui-heading { background: var(--text); border-radius: 4px; }
+.is-modern .ui-card {
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 4px 14px var(--ui-shadow);
+}
+.is-modern .ui-pill { border-radius: 999px; }
+.is-modern .ui-bar { background: var(--blue); border-radius: 4px 4px 0 0; }
+.is-modern .ui-bar-soft { background: color-mix(in srgb, var(--blue) 45%, var(--white)); }
+.is-modern .ui-menu.ui-accent,
+.is-modern .ui-pill.ui-accent { background: var(--blue); }
+.is-modern .ui-card.ui-accent { background: var(--blue-hover); }
+
+/* Toggle button, under the window. Hidden without JS (nothing to toggle). */
+.ui-toggle {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  translate: -50% 0;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--navy-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.js .ui-toggle { display: inline-block; }
+
+.ui-toggle:hover {
+  border-color: var(--white);
+  background-color: var(--blue-hover);
+}
+
+/* Narrow (phones): leave more room under the window for the button */
+@container (max-width: 420px) {
+  .ui-window {
+    inset: 6% 5% 25% 5%;
+  }
+
+  .ui-toggle {
+    bottom: 5%;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* .ui-instant is set by services.js while it puts the visual into its
+   starting (old) state, so that first switch doesn't animate. */
+.ui-instant .ui-window,
+.ui-instant .ui-el,
+.ui-instant .ui-row::before,
+.ui-instant .ui-row::after {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-window,
+  .ui-el,
+  .ui-row::before,
+  .ui-row::after {
+    transition: none;
+  }
 }
 
 /* --- Old anchors (#interactive, #apps, #consultancy) ----------------------

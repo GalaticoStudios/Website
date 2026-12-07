@@ -4,6 +4,7 @@
  * Behaviour for Pages/services.html:
  *   1. Typing animation for the AI terminal visual.
  *   2. Consultancy chat that loops question -> typing -> answer.
+ *   3. Business software visual: an old app UI that morphs into a modern one.
  *
  * Reveal-on-scroll is shared and lives in main.js. Every animation here is
  * skipped for visitors who have asked their OS to reduce motion; the
@@ -49,4 +50,30 @@ document.querySelectorAll(".qa-list").forEach((list) => {
     i = (i + 1) % qas.length;
     setTimeout(play, 5600);
   })();
+});
+
+// Business software visual: start on the old UI, morph to the modern one
+// the first time it scrolls into view, and let the button switch between
+// them. The HTML starts in the modern state for visitors without JS.
+document.querySelectorAll("[data-ui-morph]").forEach((viz) => {
+  const button = viz.querySelector(".ui-toggle");
+  let touched = false;
+  const setModern = (modern) => {
+    viz.classList.toggle("is-modern", modern);
+    button.textContent = modern ? "Show the old version" : "Modernise it";
+  };
+  // Switch to the old UI without animating, then turn transitions back on.
+  viz.classList.add("ui-instant");
+  setModern(false);
+  requestAnimationFrame(() => requestAnimationFrame(() => viz.classList.remove("ui-instant")));
+  button.addEventListener("click", () => {
+    touched = true;
+    setModern(!viz.classList.contains("is-modern"));
+  });
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+    setTimeout(() => { if (!touched) setModern(true); }, reduceMotion ? 0 : 1200);
+  }, { threshold: 0.5 });
+  observer.observe(viz);
 });

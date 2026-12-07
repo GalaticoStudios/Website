@@ -35,7 +35,7 @@ assets/
     main.js                   BOOKING_URL (Book a call), mobile nav, footer year, reveal-on-scroll
     cookie-consent.js         Cookie/privacy notice banner (localStorage-backed)
     logos-data.js             Client/partner logos for the home page strip
-    services.js               Services page: typing terminal + consultancy chat animations
+    services.js               Services page: typing terminal, consultancy chat and old-to-modern UI animations
   media/
     logo/                     Studio logo
     games/                    Per-project images
