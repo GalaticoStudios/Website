@@ -19,21 +19,20 @@
  * button on the site (any element with a data-book-call attribute) and the
  * inline booking embed on Pages/contact.html read it from here.
  *
- * TODO: Google Calendar booking page URL. Replace the placeholder below with
- * the link from Google Calendar > Appointment schedule > Share
- * (e.g. https://calendar.app.google/AbCdEf123).
- *
- * Until it's replaced, the buttons keep their mailto fallback href from the
- * HTML (mailto:...?subject=Book%20a%20call) and the embed stays hidden, so
- * nothing on the site breaks.
+ * The link comes from Google Calendar > Appointment schedule > Share.
+ * If BOOKING_URL is ever set back to a value containing REPLACE_ME, the
+ * buttons keep their mailto fallback href from the HTML
+ * (mailto:...?subject=Book%20a%20call) and the embed stays hidden.
  */
-const BOOKING_URL = "https://calendar.app.google/REPLACE_ME";
+const BOOKING_URL = "https://calendar.app.google/N51t591p4YiT4uPQA";
 
 /* Optional: Google's "Website embed" option gives a slightly different URL
  * (https://calendar.google.com/calendar/appointments/schedules/...?gv=true)
  * that's designed to sit inside an <iframe>. Paste it here if the short link
  * above won't display inline; leave it empty to embed BOOKING_URL itself. */
-const BOOKING_EMBED_URL = "";
+// The short link redirects to a page Google won't show inside an iframe, so
+// the Contact page embed uses the ?gv=true version of the same schedule.
+const BOOKING_EMBED_URL = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1B7LbB8YYxh7XLon11AaP5ga7RkpTc6cSdlDGhA3qfVAWaGVl5CzzyIUiaKjKNRrBg94Ui8TQo?gv=true";
 
 const hasBookingUrl = !BOOKING_URL.includes("REPLACE_ME");
 
