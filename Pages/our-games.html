@@ -138,7 +138,7 @@
 
     <section class="section section-alt">
       <div class="container games-note">
-        <h2>Looking for Echoes of Avebury, Neolithic Trails or Tales of Flint?</h2>
+        <h2>Looking for Echoes of Avebury or Tales of Flint?</h2>
         <p>Those were built for clients, so you'll now find them with the rest of our client projects.</p>
         <a class="text-link" href="work.html">See our work <span aria-hidden="true">&rarr;</span></a>
       </div>
@@ -146,12 +146,16 @@
 
     <script>
       // Old links to games that moved to the Work page (e.g.
-      // our-games.html#neolithic-trails) are forwarded to their case study.
+      // our-games.html#tales-of-flint) are forwarded to their case study.
+      // Neolithic Trails is hidden (2026-12-07), so its old link goes to the
+      // top of the Work page.
       (function () {
-        var moved = ["echoes-of-avebury", "neolithic-trails", "tales-of-flint"];
+        var moved = ["echoes-of-avebury", "tales-of-flint"];
         var slug = location.hash.slice(1);
         if (moved.indexOf(slug) !== -1) {
           location.replace("work.html#" + slug);
+        } else if (slug === "neolithic-trails") {
+          location.replace("work.html");
         }
       })();
     </script>
