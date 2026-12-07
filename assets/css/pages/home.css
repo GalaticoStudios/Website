@@ -57,6 +57,23 @@
   }
 }
 
+/* --- "Also from us" line under the What we do cards ------------------------
+   One quiet line for the secondary offer (business software), so it reads
+   as an extra rather than a fourth card. */
+.also-from-us {
+  margin-top: var(--space-md);
+  color: var(--text-body);
+}
+
+.also-from-us a {
+  color: var(--blue-text);
+  font-weight: 500;
+}
+
+.also-from-us a:hover {
+  text-decoration: underline;
+}
+
 /* --- Section headings ------------------------------------------------------
    Left-aligned on the home page (the shared rule in layout.css centres them,
    so this override is scoped to index.html). */
