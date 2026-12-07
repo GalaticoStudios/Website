@@ -443,3 +443,48 @@
     aspect-ratio: 4 / 3;
   }
 }
+
+/* --- Secondary offer (business software): copy only, no visual ----------- */
+.svc-grid-single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 46rem;
+}
+
+/* --- Old anchors (#interactive, #apps, #consultancy) ----------------------
+   Empty targets at the top of the blocks that replaced them, so old links
+   still land in the right place below the sticky header. */
+.old-anchor {
+  display: block;
+  scroll-margin-top: 72px;
+}
+
+/* --- "How we build" foundation band ---------------------------------------
+   Deliberately lighter than the offer blocks: no visuals or cards, just
+   three short columns with a thin accent rule. */
+.build-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.build-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 2px solid var(--blue);
+}
+
+.build-item h3 {
+  font-size: var(--fs-lg);
+}
+
+.build-item .text-link {
+  margin-top: var(--space-xs);
+}
+
+@media (max-width: 860px) {
+  .build-grid {
+    grid-template-columns: 1fr;
+  }
+}
