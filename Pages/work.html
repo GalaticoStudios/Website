@@ -68,8 +68,8 @@
     <section class="page-hero">
       <div class="container">
         <p class="kicker">Work</p>
-        <h1>Client projects we've designed, built and shipped.</h1>
-        <p class="page-hero-lead">Heritage apps, AR storytelling, location-based games and on-device AI. Open any project to see the challenge, what we built, the tech and the outcome.</p>
+        <h1>Projects we've designed, built and shipped.</h1>
+        <p class="page-hero-lead">Heritage apps, AR storytelling and on-device AI. Open any project to see the challenge, what we built, the tech and the outcome.</p>
       </div>
     </section>
 
@@ -148,20 +148,27 @@
               <span class="t-out">The lantern flares again. Somewhere below, something begins to stir&hellip;</span>
             </div>
             <div class="card-body">
-              <p class="card-meta">Studio R&amp;D &middot; On-device AI</p>
+              <p class="card-meta">Derailed Technologies &middot; R&amp;D &middot; On-device AI</p>
               <h2>MythMaker</h2>
-              <p>An AI narrative director that runs locally on Windows and Android, with no cloud calls.</p>
+              <p>On-device AI that turns what players do into the story, running locally on PC and Android.</p>
               <ul class="platform-tags"><li class="platform-tag">LLamaSharp</li><li class="platform-tag">CUDA</li><li class="platform-tag">Windows</li><li class="platform-tag">Android</li></ul>
               <details class="case-details">
                 <summary>Read the case study</summary>
                 <dl class="case-facts">
+                  <!-- Approved summary (Michael, 2026-12-07). Client R&D for Derailed
+                       Technologies Limited. Don't add claims; no cost or performance
+                       figures until the results document is finished. -->
                   <dt>Challenge</dt>
-                  <dd>Use a language model to react to how someone actually plays, without sending data to a cloud AI service or paying per request.</dd>
+                  <dd>Run a language model locally on PC and on mobile (ARM phones), and use it to keep what players actually do part of the narrative, without relying on a cloud AI service.</dd>
                   <dt>What we built</dt>
-                  <dd>MythMaker, an AI director that turns the game mechanics a player uses into narrative as they play. It currently runs on Zork, on Windows and Android.</dd>
+                  <dd>An AI pipeline that runs entirely on the device. The game notices what a player does a lot, such as breaking pots, and records it as a legend. The model then chooses from a set of levers the developer has designed, and pulls them at runtime to change the game. Developers stay in control: the AI can only act through the tools they give it. Our test bed is Zork, on Windows and Android.</dd>
                   <dt>Tech</dt>
-                  <dd>Local LLM inference in C# and .NET with LLamaSharp, GPU-accelerated with CUDA on NVIDIA hardware, and on-device on Android.</dd>
-                  <!-- TODO: MythMaker outcome / current status. Add <dt>Outcome</dt><dd>...</dd> here. -->
+                  <dd>Local language model inference in C# and .NET with LLamaSharp, on NVIDIA GPUs with CUDA and on CPU, including ARM phones.</dd>
+                  <dt>Status</dt>
+                  <dd>First research phase. The pipeline works end to end on PC and mobile. We're now testing whether it beats a cloud model on quality and cost, and writing up the results.</dd>
+                  <dt>What it taught us</dt>
+                  <dd>How to deploy models locally on GPU or CPU, on PCs and phones; where an AI agent pipeline can be improved; the limits of small models and which models suit which tasks; and how to compare the real cost of local and cloud AI.</dd>
+                  <!-- TODO: MythMaker outcome, once the results document (quality and cost of local vs cloud) is finished. Add <dt>Outcome</dt><dd>...</dd> here. -->
                 </dl>
               </details>
             </div>
@@ -211,7 +218,7 @@
       <div class="container">
         <div class="cta-band">
           <h2>Want something like this for your organisation?</h2>
-          <p>Tell us about your site, brand or idea. We'll tell you honestly what's possible.</p>
+          <p>Tell us about your site, event or idea. We'll tell you honestly what's possible.</p>
           <div class="cta-actions">
             <!-- Book a call: mailto fallback until BOOKING_URL is set in assets/js/main.js -->
             <a class="btn btn-primary" href="mailto:msmith@galaticostudios.co.uk?subject=Book%20a%20call" data-book-call>Book a call</a>
